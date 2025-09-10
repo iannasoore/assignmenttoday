@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Speed Detector</title>
+    
+    <style>
+        body {
+            font-family: 'Inter', sans-serif;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            background-color: rgb(43, 43, 197);
+        }
+         .container {
+            background: #fff;
+            padding: 2rem;
+            border-radius: 1rem;
+            box-shadow: 0 4px 24px rgba(0,0,0,0.08);
+            width: 100%;
+            max-width: 400px;
+            text-align: center;
+        }
+        h1 {
+            font-size: 2.25rem;
+            font-weight: bold;
+            color: #333;
+            margin-bottom: 1rem;
+        }
+    </style>
+</head>
+<body class="bg-gray-100">
+
+    <div class="container">
+        <h1>Speed Detector</h1>
+        <p class="text-gray-600 mb-6">
+            Enter a car's speed (in km/h) to see the result.
+        </p>
+        
+        <input type="number" id="speedInput" placeholder="speed in km/h" />
+        <button id="checkButton">Check speed</button>
+
+        <div id="resultDisplay" class="mt-6 text-xl font-medium text-gray-700">
+            <!-- Result will be displayed here -->
+        </div>
+    </div>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            const speedInput = document.getElementById('speedInput');
+            const checkButton = document.getElementById('checkButton');
+            const resultDisplay = document.getElementById('resultDisplay');
+
+            checkButton.addEventListener('click', () => {
+                const speed = parseInt(speedInput.value, 10);
+
+                // Simple validation to ensure a number is entered
+                if (isNaN(speed) || speed < 0) {
+                    // Show warning if input is invalid
+                    resultDisplay.textContent = 'Please enter a valid speed.';
+                   
+                    return;
+                }
+
+                const speedLimit = 70;
+                const pointsPerKm = 5;
+                const suspensionThreshold = 12;
+
+                if (speed < speedLimit) {
+                    // Show "Ok" if speed is below limit
+                    resultDisplay.textContent = 'Ok';
+                   
+                } else {
+                    // Calculate demerit points if speed is above limit
+                    const demeritPoints = Math.floor((speed - speedLimit) / pointsPerKm);
+                    
+                    if (demeritPoints > suspensionThreshold) {
+                        // Show suspension message if points exceed threshold
+                        resultDisplay.textContent = 'License suspended';
+                        
+                    } else {
+                        // Show points if within threshold
+                        resultDisplay.textContent = `Points: ${demeritPoints}`;
+                       
+                    }
+                }
+            });
+        });
+    </script>
+</body>
+</html>
